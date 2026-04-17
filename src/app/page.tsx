@@ -7,6 +7,7 @@ interface Article {
   title: string;
   link: string;
   description: string;
+  fullContent?: string;
   imageUrl: string | null;
   pubDate: string;
   source: string;
@@ -254,9 +255,16 @@ export default function HomePage() {
                   {/* AI Summary */}
                   {article.summary && (
                     <div className="mb-3">
-                      <span className="inline-block text-xs bg-purple-100 text-purple-700 px-1.5 py-0.5 rounded mb-1">
-                        AI Tóm tắt
-                      </span>
+                      <div className="flex items-center gap-1.5 mb-1">
+                        <span className="inline-block text-xs bg-purple-100 text-purple-700 px-1.5 py-0.5 rounded">
+                          AI Tóm tắt
+                        </span>
+                        {article.fullContent && (
+                          <span className="inline-block text-xs bg-green-100 text-green-700 px-1.5 py-0.5 rounded">
+                            Readability
+                          </span>
+                        )}
+                      </div>
                       <p className="text-sm text-slate-600 line-clamp-3">
                         {article.summary}
                       </p>
@@ -291,7 +299,10 @@ export default function HomePage() {
             (Groq + LLaMA)
           </p>
           <p className="mt-1">
-            Sử dụng Next.js, Tailwind CSS, Groq API
+            Kỹ thuật scraping: linkedom + @mozilla/readability (áp dụng từ OpenClaw)
+          </p>
+          <p className="mt-1">
+            Next.js, Tailwind CSS, Groq API
           </p>
         </div>
       </footer>

@@ -15,11 +15,10 @@ function getGroqClient(): Groq {
 }
 
 export async function summarizeArticles(
-  articles: Article[],
+  articles: Article[]
 ): Promise<Article[]> {
   const apiKey = process.env.GROQ_API_KEY;
   if (!apiKey) {
-    // Nếu không có API key, trả về articles gốc không có summary
     return articles;
   }
 
@@ -28,10 +27,11 @@ export async function summarizeArticles(
   // Batch tối đa 10 bài để tóm tắt cùng lúc
   const batch = articles.slice(0, 10);
   const articleList = batch
-    .map(
-      (a, i) =>
-        `[${i + 1}] Tiêu đề: ${a.title}\nMô tả: ${a.description || "Không có"}`,
-    )
+    .map((a, i) => {
+      // Ưu tiên fullContent (từ Readability) nếu có, fallback về description
+      const content = a.fullContent || a.description || "Không có";
+      return `[${i + 1}] Tiêu đề: ${a.title}\nNội dung: ${content}`;
+    })
     .join("\n\n");
 
   try {
@@ -71,7 +71,6 @@ export async function summarizeArticles(
     });
   } catch (error) {
     console.error("Summarization error:", error);
-    // Fallback: trả về articles gốc
     return articles;
   }
 }
